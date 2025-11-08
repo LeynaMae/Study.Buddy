@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Study Buddy</title>
+  <style>
+    :root{
+      --bg: #f6f5f2;
+      --card: #ffffff;
+      --ink: #2b2b2b;
+      --muted: #6b6b6b;
+      --brand: #5b7f6b;      /* sage green */
+      --brand-2:#9db9a4;     /* soft eucalyptus */
+      --accent:#e1c699;      /* oat / parchment */
+      --accent-2:#b0a48a;    /* taupe */
+      --good:#5c8f6a;
+      --ring: 0 0 0 3px rgba(91,127,107,.15);
+      --radius: 18px;
+      --shadow: 0 6px 24px rgba(0,0,0,.08);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font:16px/1.5 ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Inter, "Helvetica Neue", Arial;
+      color:var(--ink);
+      background:linear-gradient(180deg, #f7f6f3, #f0eee9 60%, #ece9e1);
+    }
+
+    .wrap{
+      max-width: 1100px;
+      margin: 32px auto;
+      padding: 0 16px;
+    }
+
+    header{
+      display:flex; align-items:center; gap:16px;
+      margin-bottom: 20px;
+    }
+    .logo{
+      width:52px; height:52px; display:grid; place-items:center;
+      border-radius: 14px;
+      background: radial-gradient(120% 120% at 0% 0%, #e9e4d7, #d9d2c1);
+      box-shadow: var(--shadow);
+      border: 1px solid #e5dfd2;
+    }
+    .title{
+      display:flex; flex-direction:column;
+    }
+    .title h1{
+      font-size: clamp(22px, 3vw, 28px);
+      margin:0; letter-spacing:.2px;
+    }
+    .title span{color:var(--muted); font-size:14px}
+
+    .grid{
+      display:grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap:20px;
+    }
+    @media (max-width: 900px){
+      .grid{grid-template-columns: 1fr}
+    }
+
+    .card{
+      background: var(--card);
+      border-radius: var(--radius);
+      border:1px solid #ebe7de;
+      box-shadow: var(--shadow);
+    }
+
+    /* Profile */
+    .profile{ padding:18px }
+    .profile-inner{
+      display:flex; align-items:center; gap:18px;
+    }
+    .owl{
+      width:92px; height:92px; border-radius: 20px;
+      background:
+        radial-gradient(140% 140% at 30% 20%, #f7efe0, #e6dcc6 60%, #d8cfbb),
+        linear-gradient(#e3d9c3, #e3d9c3);
+      border: 1px solid #e2d8c2;
+      display:grid; place-items:center; position:relative;
+      box-shadow: 0 10px 22px rgba(0,0,0,.06) inset, 0 4px 14px rgba(0,0,0,.06);
+    }
+    .owl svg{width:70px; height:70px}
+
+    .profile h2{margin:0 0 2px 0; font-size:18px}
+    .handle{display:flex; align-items:center; gap:8px}
+    .handle input{
+      font:inherit; border-radius: 10px; padding:6px 10px; border:1px solid #e6e1d6;
+      background:#fcfbf8; min-width: 180px;
+    }
+    .stats{
+      display:flex; gap:14px; margin-top:10px; flex-wrap:wrap;
+    }
+    .chip{
+      background:#f7f4ed; border:1px solid #ebe6db; color:#3b3b3b;
+      padding:8px 12px; border-radius: 999px; font-size:14px;
+    }
+    .level{ color:#1f3a2a; background:#eaf1ec; border-color:#dbe7df; }
+
+    /* Timer */
+    .timer{ padding:18px }
+    .display{
+      display:flex; align-items:baseline; gap:12px;
+      padding:18px; border-radius: 16px;
+      background: linear-gradient(180deg, #f4f1ea, #efeadd);
+      border:1px solid #e9e3d5;
+    }
+    .clock{
+      font-variant-numeric: tabular-nums;
+      font-size: clamp(28px, 5vw, 44px);
+      letter-spacing: 1px;
+    }
+    .points{
+      margin-left:auto; font-weight:600; color:var(--brand);
+    }
+    .controls{
+      display:flex; gap:10px; margin-top:14px; flex-wrap:wrap;
+    }
+    button{
+      appearance:none; border:none; cursor:pointer; padding:10px 14px; border-radius:12px;
+      font-weight:600; letter-spacing:.3px;
+      background: var(--brand); color:white;
+      box-shadow: var(--shadow);
+      transition: transform .02s ease-in-out, box-shadow .2s;
+    }
+    button:hover{ box-shadow: 0 8px 26px rgba(91,127,107,.25) }
+    button:active{ transform: translateY(1px) }
+    .ghost{
+      background:#f6f4ef; color:#2f3b33; border:1px solid #e7e1d6;
+    }
+
+    /* Badges */
+    .badges{ padding:18px }
+    .badges h3{ margin:0 0 10px 0; }
+    .badge-grid{
+      display:grid; grid-template-columns: repeat(5, minmax(120px,1fr)); gap:12px;
+    }
+    @media (max-width: 700px){
+      .badge-grid{ grid-template-columns: repeat(2, minmax(130px,1fr)); }
+    }
+    .badge{
+      border:1px solid #ebe6db; border-radius:16px; padding:12px;
+      background:#fdfbf6;
+      display:flex; gap:10px; align-items:center;
+    }
+    .badge.locked{ opacity:.55; filter: grayscale(.6); }
+    .medal{
+      width:46px; height:46px; border-radius:50%;
+      display:grid; place-items:center;
+      background: radial-gradient(120% 120% at 20% 15%, #fff7e2, #f0e0b9 60%, #d9c596);
+      border:1px solid #e8dcb9;
+      flex:0 0 auto;
+    }
+    .badge .meta{ font-size:12px; color:var(--muted) }
+    .badge h4{ margin:0; font-size:14px }
+
+    /* Footer note */
+    .note{
+      margin:16px 0 0; color:var(--muted); font-size:13px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="logo" aria-hidden="true">
+        <!-- Tiny owl face token -->
+        <svg viewBox="0 0 64 64" role="img" aria-label="Study Buddy Owl">
+          <circle cx="32" cy="32" r="30" fill="#e8dcc4" stroke="#cdbf9f" stroke-width="2"/>
+          <ellipse cx="24" cy="28" rx="10" ry="12" fill="#fff"/>
+          <ellipse cx="40" cy="28" rx="10" ry="12" fill="#fff"/>
+          <circle cx="24" cy="28" r="4" fill="#2b2b2b"/>
+          <circle cx="40" cy="28" r="4" fill="#2b2b2b"/>
+          <polygon points="32,34 26,42 38,42" fill="#e6a93f"/>
+          <path d="M10 20 Q18 8 28 14" stroke="#b59c72" stroke-width="3" fill="none"/>
+          <path d="M54 20 Q46 8 36 14" stroke="#b59c72" stroke-width="3" fill="none"/>
+        </svg>
+      </div>
+      <div class="title">
+        <h1>Study Buddy</h1>
+        <span>Focus timer • Points • Badges • Owl profile</span>
+      </div>
+    </header>
+
+    <main class="grid">
+      <!-- Left column: Profile + Timer -->
+      <section class="card profile" aria-labelledby="profile-heading">
+        <div class="profile-inner">
+          <div class="owl" aria-hidden="true">
+            <!-- bigger owl -->
+            <svg viewBox="0 0 80 80" role="img" aria-label="Your owl profile">
+              <circle cx="40" cy="40" r="36" fill="#e8dcc4" stroke="#cdbf9f" stroke-width="2"/>
+              <ellipse cx="30" cy="34" rx="12" ry="14" fill="#fff"/>
+              <ellipse cx="50" cy="34" rx="12" ry="14" fill="#fff"/>
+              <circle cx="30" cy="34" r="4.5" fill="#2b2b2b"/>
+              <circle cx="50" cy="34" r="4.5" fill="#2b2b2b"/>
+              <polygon points="40,42 31,53 49,53" fill="#e6a93f"/>
+              <path d="M12 23 Q24 6 36 13" stroke="#b59c72" stroke-width="3" fill="none"/>
+              <path d="M68 23 Q56 6 44 13" stroke="#b59c72" stroke-width="3" fill="none"/>
+            </svg>
+          </div>
+          <div>
+            <h2 id="profile-heading">Your Owl Profile</h2>
+            <div class="handle">
+              <label for="name" class="sr-only">Name</label>
+              <input id="name" type="text" placeholder="Owl name (optional)" />
+            </div>
+            <div class="stats">
+              <span class="chip"><strong id="total-min">0</strong> min studied</span>
+              <span class="chip"><strong id="points">0</strong> points</span>
+              <span class="chip level">Level: <strong id="level" style="margin-left:6px">Hatchling</strong></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="timer">
+          <div class="display" aria-live="polite">
+            <div class="clock" id="clock">00:00:00</div>
+            <div class="points">+ <span id="session-min">0</span> pts this session</div>
+          </div>
+          <div class="controls">
+            <button id="toggle">Start</button>
+            <button id="reset" class="ghost" title="Reset current session time">Reset session</button>
+            <button id="save" class="ghost" title="Add session to total and badges">Save session</button>
+          </div>
+          <p class="note">Tip: Press <strong>Space</strong> to start/pause. Sessions only count when you press “Save session”.</p>
+        </div>
+      </section>
+
+      <!-- Right column: Badges -->
+      <section class="card badges" aria-labelledby="badges-heading">
+        <h3 id="badges-heading">Badges</h3>
+        <div class="badge-grid" id="badgeGrid">
+          <!-- Badges created by JS -->
+        </div>
+        <p class="note">Badges unlock automatically as your total minutes pass each milestone.</p>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    // ---------- Simple State ----------
+    const $ = sel => document.querySelector(sel);
+    const clockEl = $('#clock');
+    const sessionMinEl = $('#session-min');
+    const totalMinEl = $('#total-min');
+    const pointsEl = $('#points');
+    const levelEl = $('#level');
+    const nameEl = $('#name');
+    const badgeGrid = $('#badgeGrid');
+
+    const milestones = [
+      { key:'hatchling',  name:'Hatchling',  needMin: 30,   desc:'30 minutes total' },
+      { key:'nightowl',   name:'Night Owl',  needMin: 120,  desc:'2 hours total' },
+      { key:'scholar',    name:'Scholar',    needMin: 300,  desc:'5 hours total' },
+      { key:'sage',       name:'Sage',       needMin: 600,  desc:'10 hours total' },
+      { key:'legend',     name:'Legendary',  needMin: 1500, desc:'25 hours total' },
+    ];
+
+    const levels = [
+      {name:'Hatchling', min:0},
+      {name:'Learner',   min:60},
+      {name:'Thinker',   min:180},
+      {name:'Scholar',   min:360},
+      {name:'Sage',      min:720},
+      {name:'Master Owl',min:1200}
+    ];
+
+    let running = false;
+    let startTs = 0;
+    let tickId = null;
+    let sessionSecs = 0;
+
+    const state = {
+      name: localStorage.getItem('sb_name') || '',
+      totalMinutes: parseInt(localStorage.getItem('sb_totalMinutes') || '0',10),
+    };
+
+    // ---------- Helpers ----------
+    const pad = (n)=> String(n).padStart(2,'0');
+    function fmtHMS(secs){
+      const h = Math.floor(secs/3600);
+      const m = Math.floor((secs%3600)/60);
+      const s = secs%60;
+      return `${pad(h)}:${pad(m)}:${pad(s)}`;
+    }
+    function computeLevel(totalMin){
+      let current = levels[0].name;
+      for(const L of levels){
+        if(totalMin >= L.min) current = L.name;
+      }
+      return current;
+    }
+
+    // ---------- Badges ----------
+    function renderBadges(){
+      badgeGrid.innerHTML = '';
+      const total = state.totalMinutes;
+      milestones.forEach(m=>{
+        const unlocked = total >= m.needMin;
+        const div = document.createElement('div');
+        div.className = 'badge ' + (unlocked ? '' : 'locked');
+        div.innerHTML = `
+          <div class="medal" aria-hidden="true">🏅</div>
+          <div>
+            <h4>${m.name}</h4>
+            <div class="meta">${m.desc} • Requires ${m.needMin} min</div>
+          </div>
+        `;
+        badgeGrid.appendChild(div);
+      });
+    }
+
+    // ---------- UI Sync ----------
+    function syncUI(){
+      totalMinEl.textContent = state.totalMinutes;
+      pointsEl.textContent = state.totalMinutes; // 1 point per minute
+      levelEl.textContent = computeLevel(state.totalMinutes);
+      nameEl.value = state.name;
+      renderBadges();
+    }
+
+    // ---------- Timer ----------
+    function start(){
+      if(running) return;
+      running = true;
+      startTs = Date.now() - sessionSecs*1000;
+      tickId = setInterval(()=>{
+        sessionSecs = Math.floor((Date.now() - startTs)/1000);
+        clockEl.textContent = fmtHMS(sessionSecs);
+        sessionMinEl.textContent = Math.floor(sessionSecs/60);
+      }, 250);
+      $('#toggle').textContent = 'Pause';
+    }
+    function pause(){
+      if(!running) return;
+      running = false;
+      clearInterval(tickId);
+      tickId = null;
+      $('#toggle').textContent = 'Start';
+    }
+    function resetSession(){
+      pause();
+      sessionSecs = 0;
+      clockEl.textContent = fmtHMS(0);
+      sessionMinEl.textContent = 0;
+    }
+    function saveSession(){
+      const addMin = Math.floor(sessionSecs/60);
+      if(addMin <= 0){ resetSession(); return; }
+      state.totalMinutes += addMin;
+      localStorage.setItem('sb_totalMinutes', String(state.totalMinutes));
+      resetSession();
+      syncUI();
+      // gentle ring
+      document.activeElement?.blur?.();
+      document.body.style.boxShadow = 'var(--ring)';
+      setTimeout(()=>{ document.body.style.boxShadow='none'; }, 350);
+    }
+
+    // ---------- Events ----------
+    $('#toggle').addEventListener('click', ()=> running ? pause() : start());
+    $('#reset').addEventListener('click', resetSession);
+    $('#save').addEventListener('click', saveSession);
+    nameEl.addEventListener('change', ()=>{
+      state.name = nameEl.value.trim();
+      localStorage.setItem('sb_name', state.name);
+    });
+    window.addEventListener('keydown', (e)=>{
+      if(e.code === 'Space'){
+        e.preventDefault();
+        running ? pause() : start();
+      }
+    });
+
+    // ---------- Init ----------
+    syncUI();
+    clockEl.textContent = fmtHMS(0);
+  </script>
+</body>
+</html>
